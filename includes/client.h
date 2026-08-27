@@ -10,5 +10,6 @@
 #include <net/if.h>
 #include <string.h>
 #include <arpa/inet.h>
+#include "helper.h"
 
 int client(char *ip, int port);

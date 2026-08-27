@@ -67,7 +67,7 @@ int server(int port){
                 }
             } else {
                 // Clients
-                char data[100];
+                char data[66000];
                 int client = current_event.data.fd;
                 int n = recv(client, data, sizeof(data) - 1, 0);
                 if(n==0) {
@@ -88,7 +88,7 @@ int server(int port){
                 // delete connection
                 for(int i=0;i<MAX_CONNECTIONS;i++) {
                     if(connections[i] != -1 && connections[i] != client) {
-                        send(connections[i], data, n, 0);
+                        send_all(connections[i], data, n);
                     }
                 }
                 
